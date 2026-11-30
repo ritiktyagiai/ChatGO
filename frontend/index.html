@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGO</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Google Fonts: Inter for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Mobile Header (Visible on small screens) -->
+    <header class="mobile-header">
+      <button id="mobile-menu-btn" class="icon-button" aria-label="Open sidebar">
+        <!-- Hamburger Menu Icon -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <span class="mobile-title">ChatGO</span>
+      <button id="mobile-new-chat-btn" class="icon-button" aria-label="Start new chat">
+        <!-- Pen/New Chat Icon -->
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-name">ChatGO</span>
+        </div>
+        <div class="header-actions">
+          <!-- Optional search / panel icon matching screenshot -->
+          <button class="icon-btn-subtle" title="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <button id="sidebar-close-btn" class="icon-btn-subtle mobile-only" title="Close sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- New Chat Button -->
+      <button id="new-chat-btn" class="new-chat-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+        </svg>
+        <span>New chat</span>
+      </button>
+
+      <!-- Recents Section -->
+      <div class="recents-section">
+        <div class="recents-header">Recents</div>
+        <ul id="recents-list" class="recents-list">
+          <!-- Chat history will be added dynamically as you chat -->
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div id="chat-wrapper" class="chat-wrapper empty-state">
+
+        <!-- Welcome View (Centered initially) -->
+        <section id="welcome-view" class="welcome-view">
+          <h1 class="welcome-heading">What's on your mind today?</h1>
+        </section>
+
+        <!-- Messages Container (Visible during active conversation) -->
+        <section id="messages-container" class="messages-container" aria-live="polite">
+          <!-- Messages will be injected dynamically here -->
+        </section>
+
+        <!-- Message Input Bar -->
+        <div class="input-container">
+          <form id="chat-form" class="chat-form" onsubmit="return false;">
+            <div class="input-pill">
+              <textarea
+                id="user-input"
+                class="chat-textarea"
+                placeholder="Ask ChatGO"
+                rows="1"
+                aria-label="Ask ChatGO"
+              ></textarea>
+              <button
+                type="submit"
+                id="send-btn"
+                class="send-btn"
+                aria-label="Send message"
+              >
+                <!-- Pink round button with chevron arrow matching screenshot -->
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </form>
+          <p class="disclaimer-text">ChatGO can make mistakes. Check important info.</p>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
