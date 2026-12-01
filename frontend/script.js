@@ -12,7 +12,7 @@
  */
 
 // Configuration: FastAPI Backend endpoint
-const BACKEND_URL = "http://127.0.0.1:8000/chat";
+const BACKEND_URL = "https://chatgo-wbl4.onrender.com/chat";
 
 // DOM Elements
 const chatWrapper = document.getElementById("chat-wrapper");
