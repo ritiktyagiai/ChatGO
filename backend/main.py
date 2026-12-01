@@ -16,7 +16,9 @@ app.add_middleware(
 )
 
 
-
+@app.get("/")
+def status():
+    return {"message" : "i am ChatGO & I am ALIVE."}
 
 # checking status of my app, is it dead or alive ?
 @app.get("/status")
