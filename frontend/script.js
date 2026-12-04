@@ -12,7 +12,11 @@
  */
 
 // Configuration: FastAPI Backend endpoint
-const BACKEND_URL = "https://chatgo-wbl4.onrender.com/chat";
+
+// local testing
+const BACKEND_URL = "http://127.0.0.1:8000/chat";
+
+// const BACKEND_URL = "https://chatgo-wbl4.onrender.com/chat";
 
 // DOM Elements
 const chatWrapper = document.getElementById("chat-wrapper");
@@ -32,6 +36,22 @@ const recentsList = document.getElementById("recents-list");
 // State flags
 let isGenerating = false;
 let currentChatTitleSet = false;
+
+/**
+ * Returns a persistent user_id stored in localStorage so Mem0 remembers the user across chats.
+ */
+function getUserId() {
+  let userId = localStorage.getItem("chatgo_user_id");
+  if (!userId) {
+    const randomPart =
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID().slice(0, 8)
+        : Math.random().toString(36).slice(2, 10);
+    userId = `user_${randomPart}`;
+    localStorage.setItem("chatgo_user_id", userId);
+  }
+  return userId;
+}
 
 /* ==========================================================================
    Auto-resize Textarea
@@ -219,7 +239,7 @@ async function handleSendMessage() {
   showLoadingIndicator();
 
   try {
-    // 3. Make POST request to FastAPI backend
+    // 3. Make POST request to FastAPI backend with persistent user_id
     const response = await fetch(BACKEND_URL, {
       method: "POST",
       headers: {
@@ -227,6 +247,7 @@ async function handleSendMessage() {
       },
       body: JSON.stringify({
         query: messageText,
+        user_id: getUserId(),
       }),
     });
 

@@ -32,13 +32,17 @@ gradio==6.31.0
 gradio_client==2.7.2
 greenlet==3.5.4
 groovy==0.1.2
+grpcio==1.86.0
 h11==0.16.0
+h2==4.4.1
 hf-gradio==0.4.1
 hf-xet==1.5.2
+hpack==4.2.0
 httpcore==1.0.9
 httptools==0.8.0
 httpx==0.28.1
 huggingface_hub==1.26.0
+hyperframe==6.1.0
 idna==3.18
 iniconfig==2.3.0
 itsdangerous==2.2.0
@@ -66,6 +70,7 @@ markdown-it-py==4.2.0
 MarkupSafe==3.0.3
 matplotlib==3.11.1
 mdurl==0.1.2
+mem0ai==2.2.1
 narwhals==2.24.0
 numpy==2.5.1
 openai==2.53.0
@@ -80,8 +85,10 @@ pillow==12.3.0
 playwright==1.62.0
 plotly==6.9.0
 pluggy==1.6.0
+portalocker==4.4.2
+posthog==8.12.3
 primp==1.3.1
-protobuf==7.35.1
+protobuf==6.33.6
 pyarrow==24.0.0
 pyasn1==0.6.4
 pyasn1_modules==0.4.2
@@ -106,6 +113,7 @@ python-pptx==1.0.2
 pytz==2026.6
 pywin32-ctypes==0.2.3
 PyYAML==6.0.3
+qdrant-client==1.20.0
 referencing==0.37.0
 regex==2026.7.19
 requests==2.34.2
@@ -119,6 +127,7 @@ shellingham==1.5.4
 six==1.17.0
 sniffio==1.3.1
 soupsieve==2.9.1
+SQLAlchemy==2.1.9
 sqlite-vec==0.1.9
 starlette==1.3.1
 streamlit==1.61.1
